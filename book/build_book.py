@@ -181,7 +181,7 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 .stage{{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;place-items:center;gap:14px;padding-block:22px 96px}}
 .book{{position:relative;width:calc(var(--S)*2);height:var(--S);perspective:calc(var(--S)*5);direction:ltr;--tl:8px;--tr:2px;transition:transform .42s cubic-bezier(.45,.05,.25,1)}}
-.book.closed{{transform:translateX(calc(var(--S)/2))}}
+.book.closed{{transform:none}}
 .book::before{{content:"";position:absolute;inset:-10px calc(-12px - var(--tr)) -10px calc(-12px - var(--tl));border-radius:6px;background:#D8D4CC;box-shadow:0 40px 80px rgba(40,34,24,.25);transition:inset .6s}}
 /* עובי הדפים: מחוץ לעמודים, כך שהעמוד והתמונה לא מצטמצמים */
 .stack{{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,#F4F1EA 0 1px,#D9D4CA 1px 2px);transition:width .6s}}
@@ -201,9 +201,9 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
 .leaf.back{{right:0;transform-origin:left center}}
 .face{{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}}
 .face.b{{transform:rotateY(180deg)}}
-.book .pg-text,.book .pg-cover .ct,.book .pg-cover .open,.book .pg-cover .ring{{transition:opacity .15s ease}}
-.book.textout .pg-text,.book.textout .pg-cover .ct,.book.textout .pg-cover .open,.book.textout .pg-cover .ring{{opacity:0}}
-.book.textin .pg-text,.book.textin .pg-cover .ct,.book.textin .pg-cover .open,.book.textin .pg-cover .ring{{animation:tin .22s ease}}
+.book .pg-text,.book .pg-cover .ct,.book .pg-cover .open,.book .pg-cover .ring,.book .lg-in,.book .contact .grid,.book .names .all,.book .score-wrap{{transition:opacity .15s ease}}
+.book.textout .pg-text,.book.textout .pg-cover .ct,.book.textout .pg-cover .open,.book.textout .pg-cover .ring,.book.textout .lg-in,.book.textout .contact .grid,.book.textout .names .all,.book.textout .score-wrap{{opacity:0}}
+.book.textin .pg-text,.book.textin .pg-cover .ct,.book.textin .pg-cover .open,.book.textin .pg-cover .ring,.book.textin .lg-in,.book.textin .contact .grid,.book.textin .names .all,.book.textin .score-wrap{{animation:tin .4s ease}}
 @keyframes tin{{from{{opacity:0}}to{{opacity:1}}}}
 .endpaper{{background:#EEE8DC;box-shadow:inset 0 0 0 calc(var(--S)*.03) #E3DBCB}}
 /* כריכה */
@@ -419,7 +419,7 @@ var SD={SDATA};
   }}
   function show(k){{
     L.innerHTML=part(k,'L'); R.innerHTML=part(k,'R'); i=k; book.classList.toggle('closed',k===0);
-    book.classList.remove('textout'); book.classList.add('textin'); setTimeout(function(){{book.classList.remove('textin');}},260);
+    book.classList.remove('textout'); book.classList.add('textin'); setTimeout(function(){{book.classList.remove('textin');}},400);
     var sc=L.querySelector('svg.score'); if(sc) score(sc,false);
     var f=n>1?k/(n-1):0; book.style.setProperty('--tr',(2+f*10)+'px'); book.style.setProperty('--tl',(2+(1-f)*10)+'px');
     ui(); mini();
@@ -444,9 +444,8 @@ var SD={SDATA};
     book.classList.add('textout');
     setTimeout(function(){{
       // פתיחת הכריכה: קודם הספר נע למרכז, ורק אז הכריכה מתהפכת
-      if(fwd&&i===0&&book.classList.contains('closed')){{book.classList.remove('closed');setTimeout(function(){{flip(k,true);}},440);return;}}
       flip(k,fwd);
-    }},160);
+    }},100);
   }}
   function base(){{return pending!==null?pending:(busy?flying:i);}}
   function done(){{busy=false;if(pending!==null){{var t=pending;pending=null;if(t!==i)go(t);}}}}
