@@ -4,50 +4,50 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = [
  dict(id='desp', n='דספינה', cat='ערים והתשוקה', t='ים מול מדבר',
       i='כל עיר מקבלת את צורתה מהמדבר שאליו היא מתנגדת. מי שמגיע בספינה רואה בה גמל, ומי שמגיע על גמל רואה בה ספינה.',
-      h=['ספינה רואה גמל','גמל רואה ספינה','העיר: מה שחסר'], img='desp.jpg'),
+      h=['סְפִינָה רוֹאָה גָּמָל','גָּמָל רוֹאֶה סְפִינָה','הָעִיר: מַה שֶׁחָסֵר'], img='desp.jpg'),
  dict(id='fed', n='פדורה', cat='ערים והזיכרון', t='עיר אפורה מול עיר בכדור זכוכית',
       i='העתיד שהיה אפשרי אתמול הופך היום לצעצוע בכדור זכוכית. מה שלא התממש נשמר כמודל, מושלם וזעיר.',
-      h=['בתוך הזכוכית','העיר שכמעט הייתה','ישנה ולא גדלה'], img='fed.jpg'),
+      h=['בְּתוֹךְ הַזְּכוּכִית','הָעִיר שֶׁכִּמְעַט הָיְתָה','יְשֵׁנָה וְלֹא גָּדְלָה'], img='fed.jpg'),
  dict(id='oct', n='אוקטביה', cat='הערים הדקות', t='רשת דקה מול תהום',
       i='החיים בה פחות חסרי ודאות, כי התושבים יודעים כמה הרשת דקה. ידיעת השבריריות היא שמקנה להם ביטחון.',
-      h=['חבל מעל תהום','הם יודעים כמה הוא דק','ולכן ישנים'], img='oct.jpg'),
+      h=['חֶבֶל מֵעַל תְּהוֹם','הֵם יוֹדְעִים כַּמָּה הוּא דַּק','וּלְכֵן יְשֵׁנִים'], img='oct.jpg'),
  dict(id='vald', n='וואלדראדה', cat='ערים והעיניים', t='עיר מול השתקפותה',
       i='שתי הערים חיות זו למען זו, אך בלי אהבה. ההשתקפות המדויקת לא משאירה מקום למקרה או לרגע פרטי.',
-      h=['כל נשיקה כאן','קורית בה פעמיים','ואחת מהן קרה'], img='vald.jpg'),
+      h=['כָּל נְשִׁיקָה כָּאן','קוֹרֶית בָּהּ פַּעֲמַיִם','וְאַחַת מֵהֶן קָרָה'], img='vald.jpg'),
  dict(id='leon', n='לאוניה', cat='ערים מתמשכות', t='שפע מבריק מול הר של עבר',
       i='העושר נמדד לא במה שקונים אלא במה שזורקים. העיר מתחדשת כל בוקר, ומוקפת בטבעת של הפסולת שלה עצמה.',
-      h=['בכל בוקר חדש','ההר שמאחורי העיר','גבוה עוד קצת'], img='leon.jpg'),
+      h=['בְּכָל בֹּקֶר חָדָשׁ','הָהָר שֶׁמֵּאַחֲרֵי הָעִיר','גָּבוֹהַּ עוֹד קָצָת'], img='leon.jpg'),
 
  dict(id='arm', n='ארמילה', cat='הערים הדקות', t='תשתית חשופה מול קירות שנעלמו',
       i='אולי היא קורבן לנימפות על שימוש לרעה במים, ואולי שריד של מבנה שהתכלה. המעטפת נעלמה, והתשתית נותרה.',
-      h=['אין קיר ואין גג','רק המים זוכרים','איפה היה בית'], img='arm.jpg'),
+      h=['אֵין קִיר וְאֵין גַּג','רַק הַמַּיִם זוֹכְרִים','אֵיפֹה הָיָה בַּיִת'], img='arm.jpg'),
  dict(id='zen', n='זנוביה', cat='הערים הדקות', t='תשוקה שמתרוממת מול אדמה יבשה',
       i='אין טעם לחלק ערים למאושרות ואומללות. יש ערים שנותנות צורה לתשוקה, ויש ערים שהתשוקה נמחקה בהן.',
-      h=['על רגליים דקות','הבית מושיט את ידו','אל מה שאין לו'], img='zen.jpg'),
+      h=['עַל רַגְלַיִם דַּקּוֹת','הַבַּיִת מוֹשִׁיט אֶת יָדוֹ','אֶל מַה שֶׁאֵין לוֹ'], img='zen.jpg'),
  dict(id='eus', n='אאוספיה', cat='ערים והמתים', t='חיים מעל מול חיים זהים מתחת',
       i='כשהחיים מחקים את דפוסי המוות, אין עוד דרך לדעת מי חי ומי מת.',
-      h=['מתחת לאדמה','השולחן ערוך כמו כאן','מי כאן חי באמת'], img='eus.jpg'),
+      h=['מִתַּחַת לָאֲדָמָה','הַשֻּׁלְחָן עָרוּךְ כָּמוֹ כָּאן','מִי כָּאן חַי בֶּאֱמֶת'], img='eus.jpg'),
  dict(id='oli', n='אוליביה', cat='ערים והסימנים', t='פאר מתואר מול פיח אמיתי',
       i='השקר אינו במילים אלא בדברים עצמם. לפעמים הדרך היחידה לתאר זוהמה היא דרך ההפך שלה.',
-      h=['מילים של כסף','מעל כל ארובה','הפיח לא שומע'], img='oli.jpg'),
+      h=['מִילִים שֶׁל כֶּסֶף','מֵעַל כָּל אֲרוּבָּה','הַפִּיחַ לֹא שׁוֹמֵעַ'], img='oli.jpg'),
  dict(id='ars', n='ארסיליה', cat='ערי חילופין', t='רשת קשרים מול חלל ריק',
       i='העיר היא רשת של קשרים. כשהחוטים צפופים מדי, התושבים עוזבים, ונשארת רק הרשת.',
-      h=['הבתים הלכו','החוטים נשארו מתוחים','בין מי שהיו'], img='ars.jpg'),
+      h=['הַבָּתִּים הָלְכוּ','הַחוּטִים נִשְׁאֲרוּ מְתוּחִים','בֵּין מִי שֶׁהָיוּ'], img='ars.jpg'),
  dict(id='isi', n='איזידורה', cat='ערים והזיכרון', t='תשוקת נעורים מול זקנה שמגיעה מאוחר',
       i='העיר של החלומות מגיעה מאוחר מדי. האדם מגיע אליה בזקנתו, כשתשוקותיו כבר הפכו לזיכרון.',
-      h=['העיר שחלמתי','מחכה לי בסוף הדרך','ואני כבר זקן'], img='isi.jpg'),
+      h=['הָעִיר שֶׁחָלַמְתִּי','מְחַכָּה לִי בְּסוֹף הַדֶּרֶךְ','וַאֲנִי כְּבָר זָקֵן'], img='isi.jpg'),
  dict(id='tam', n='תמרה', cat='ערים והסימנים', t='מציאות מול סימן שמחליף אותה',
       i='העיר אומרת לך מה לחשוב. המציאות מוסתרת תחת שכבה של סימנים, והעין רואה רק אותם.',
-      h=['צבת, קנקן, מאזניים','העין קוראת סימנים','העיר עצמה נעלמת'], img='tam.jpg'),
+      h=['צֶבֶת, קַנְקַן, מֹאזְנַיִם','הָעַיִן קוֹרֵאת סִמָּנִים','הָעִיר עַצְמָהּ נֶעֱלֶמֶת'], img='tam.jpg'),
  dict(id='euf', n='אופמיה', cat='ערי חילופין', t='סחורה מול זיכרון',
       i='המהות של העיר היא מפגש. המסחר האמיתי בה הוא בסיפורים שמחליפים סביב המדורה.',
-      h=['מוכרים זנגביל','קונים סיפור של זר','והולכים עשירים'], img='euf.jpg'),
+      h=['מוֹכְרִים זַנְגְּבִיל','קוֹנִים סִפּוּר שֶׁל זָר','וְהוֹלְכִים עֲשִׁירִים'], img='euf.jpg'),
  dict(id='esm', n='אזמרלדה', cat='ערי חילופין', t='קו ישר מול רשת של אפשרויות',
       i='המרחק הקצר בין שתי נקודות הוא זיגזג. הרשת מאפשרת מסלול חדש בכל יום, ומונעת שעמום.',
-      h=['אין דרך קצרה','רק זיגזג בין גשרים','כל בוקר חדש'], img='esm.jpg'),
+      h=['אֵין דֶּרֶךְ קְצָרָה','רַק זִיגְזַג בֵּין גְּשָׁרִים','כָּל בֹּקֶר חָדָשׁ'], img='esm.jpg'),
  dict(id='eud', n='אודוקסיה', cat='ערים והשמיים', t='כאוס של סמטאות מול סדר של שטיח',
       i='השטיח מראה את הסדר שחומק מהעין בתוך המהומה. הוא האמת של העיר, או אולי רק המראה שלה.',
-      h=['סבך של סמטאות','ובשטיח הכול ברור','מי משקף את מי'], img='eud.jpg'),
+      h=['סִבַּךְ שֶׁל סִמְטָאוֹת','וּבַשָּׁטִיחַ הַכֹּל בָּרוּר','מִי מְשַׁקֵּף אֶת מִי'], img='eud.jpg'),
 ]
 PAGES = [p for p in PAGES if os.path.exists(os.path.join(HERE, p['img']))]
 ALL = [c['n'] for c in json.load(open(sys.argv[1], encoding='utf8'))]
@@ -89,9 +89,9 @@ FIRST_CITY = 4  # 0 כריכה סגורה, 1 שער, 2 פרטיטורה, 3 מק�
 spreads = []
 # 0: כריכה סגורה. הכריכה בצד שמאל, ובצד ימין שולחן.
 ring = ''.join(f'<span style="--a:{i*360/11}deg">{glyph(k, 22, "#C9B37E")}</span>' for i, k in enumerate(ORDER))
-spreads.append((f'''<div class="pg-cover"><div class="ring">{ring}</div>
+spreads.append(('<div class="pg-img endpaper"></div>', f'''<div class="pg-cover"><div class="ring">{ring}</div>
   <div class="ct"><small>איטלו קאלווינו</small><h1>ספר הערים<br>הסמויות</h1><span>{N} ערים · כרך ראשון</span></div>
-  <p class="open">לפתיחה, לחצי על הכריכה</p></div>''', '<div class="pg-img endpaper"></div>', 'כריכה'))
+  <p class="open">לפתיחה, לחצי על הכריכה</p></div>''', 'כריכה'))
 # 1: שער ותוכן
 toc = ''.join(f'<li><button data-to="{FIRST_CITY+k}">{glyph(POS[p["n"]]["s"], 13)}<b>{POS[p["n"]]["pos"]:02d}</b>{e(p["n"])}</button></li>' for k, p in enumerate(PAGES))
 mosaic = ''.join(f'<button class="cell" data-to="{FIRST_CITY+k}" aria-label="{e(p["n"])}"><span class="ph"><img src="{thumb(p["img"])}" alt=""></span><small><b>{k+1:02d}</b>{e(p["n"])}</small></button>' for k, p in enumerate(PAGES))
@@ -156,7 +156,7 @@ allnames = ''.join(f'<button data-to="{FIRST_CITY+[i for i,q in enumerate(PAGES)
 spreads.append((f'''<div class="pg-text" style="--c:#2E2E2B">
   <div class="rh"><span>סוף הכרך הראשון</span><span><button class="tocover" data-to="0" title="לכריכה">ספר הערים הסמויות</button></span></div>
   <div class="mid"><h2>{N} מתוך 55</h2><p class="insight">הערים המודגשות כבר בספר. השאר עוד מחכות לתמונה שלהן, ולמתח שיחזיק אותה.</p></div>
-  <p class="haiku">עיר אחת נגמרת<br>כדי שתיפתח אחרת<br>בדף שעוד לבן</p>
+  <p class="haiku">עִיר אַחַת נִגְמֶרֶת<br>כְּדֵי שֶׁתִּפָּתַח אַחֶרֶת<br>בְּדַף שֶׁעוֹד לָבָן</p>
   <div class="folio">{2*(FIRST_CITY+N)-1}</div>
 </div>''', f'<div class="pg-img names"><div class="all">{allnames}</div></div>', 'סוף'))
 tpl = ''.join(f'<template data-name="{e(nm)}"><div class="R">{r}</div><div class="L">{l}</div></template>' for r, l, nm in spreads)
@@ -168,37 +168,37 @@ SDATA = json.dumps(dict(cities=SD, ser=[[SER[k][0], SER[k][1], G[k]] for k in OR
 
 doc = f'''<title>ספר הערים הסמויות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;600&display=swap">
 <style>
 /* פריסה: ספר פתוח במרכז המסך. עמוד ימין טקסט עם שורת ראש ומספר עמוד, עמוד שמאל תמונה מלאה בגודל S. השדרה במרכז. מתחת לספר: שורת בקרה עם פרטיטורה זעירה. עולם בהיר אחד, וכריכה כהה */
 :root{{color-scheme:light;--desk:#E7E5E0;--paper:#FBFAF7;--ink:#2E2E2B;--ink2:#7A776F;--line:#E4E1DA;--board:#1F2733;--gold:#C9B37E;
-  --display:'Frank Ruhl Libre',Georgia,serif;--body:'Assistant','Segoe UI',Arial,sans-serif;
-  --S:min(calc(100vh - 170px),calc((100vw - 96px)/2),860px)}}
+  --display:'Suez One',Georgia,serif;--body:'Assistant','Segoe UI',Arial,sans-serif;
+  --S:min(calc(100vh - 190px),calc((100vw - 96px)/2),860px)}}
 *{{box-sizing:border-box}}
 html,body{{height:100%}}
 @media (min-width:821px){{html{{overflow:hidden;overflow:clip}}}}
 body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);direction:rtl;overflow:hidden;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.stage{{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;place-items:center;gap:14px;padding-block:22px 16px}}
+.stage{{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;place-items:center;gap:14px;padding-block:22px 96px}}
 .book{{position:relative;width:calc(var(--S)*2);height:var(--S);perspective:calc(var(--S)*5);direction:ltr;--tl:8px;--tr:2px;transition:transform .42s cubic-bezier(.45,.05,.25,1)}}
-.book.closed{{transform:translateX(calc(var(--S)/-2))}}
+.book.closed{{transform:translateX(calc(var(--S)/2))}}
 .book::before{{content:"";position:absolute;inset:-10px calc(-12px - var(--tr)) -10px calc(-12px - var(--tl));border-radius:6px;background:#D8D4CC;box-shadow:0 40px 80px rgba(40,34,24,.25);transition:inset .6s}}
 /* עובי הדפים: מחוץ לעמודים, כך שהעמוד והתמונה לא מצטמצמים */
 .stack{{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,#F4F1EA 0 1px,#D9D4CA 1px 2px);transition:width .6s}}
 .stack.L{{right:100%;width:var(--tl);border-radius:3px 0 0 3px}}
 .stack.R{{left:100%;width:var(--tr);border-radius:0 3px 3px 0}}
-.book.closed::before{{inset:-10px -12px -10px calc(50% - 2px)}}
+.book.closed::before{{inset:-10px calc(50% - 2px) -10px -12px}}
 .book.closed .stack{{display:none}}
 .side{{position:absolute;top:0;width:var(--S);height:var(--S);background:var(--paper);overflow:hidden}}
 .side.L{{left:0;border-radius:3px 0 0 3px}}
 .side.R{{right:0;border-radius:0 3px 3px 0}}
-.book.closed .side.L{{visibility:hidden}}
+.book.closed .side.R{{visibility:hidden}}
 .side.L::after,.side.R::after,.face::after{{content:"";position:absolute;top:0;bottom:0;width:14%;pointer-events:none;z-index:3}}
 .side.L::after{{right:0;background:linear-gradient(to left,rgba(40,32,20,.22),rgba(40,32,20,0))}}
 .side.R::after{{left:0;background:linear-gradient(to right,rgba(40,32,20,.16),rgba(40,32,20,0))}}
 .leaf{{position:absolute;top:0;width:var(--S);height:var(--S);transform-style:preserve-3d;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1)}}
-.leaf.fwd{{right:0;transform-origin:left center}}
-.leaf.back{{left:0;transform-origin:right center}}
+.leaf.fwd{{left:0;transform-origin:right center}}
+.leaf.back{{right:0;transform-origin:left center}}
 .face{{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}}
 .face.b{{transform:rotateY(180deg)}}
 .book .pg-text,.book .pg-cover .ct,.book .pg-cover .open,.book .pg-cover .ring{{transition:opacity .15s ease}}
@@ -239,18 +239,18 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
 .score .note:hover circle.o{{stroke-width:2.4}}
 /* עמוד טקסט: אותו גריד בכל עמוד */
 .pg-text{{position:absolute;inset:0;direction:rtl;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--S)*.075) calc(var(--S)*.09) calc(var(--S)*.1) calc(var(--S)*.11)}}
-.rh{{font-size:calc(var(--S)*.016);letter-spacing:.06em;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:calc(var(--S)*.018);border-bottom:1px solid var(--line)}}
+.rh{{font-size:calc(var(--S)*.019);letter-spacing:.06em;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:calc(var(--S)*.018);border-bottom:1px solid var(--line)}}
 .rh span{{display:inline-flex;align-items:center;gap:8px}}
 .rh span:first-child{{color:var(--c)}}
 .folio{{position:absolute;bottom:calc(var(--S)*.035);left:0;right:0;text-align:center;font-family:var(--display);font-size:calc(var(--S)*.017);color:var(--ink2);font-variant-numeric:tabular-nums}}
 .mid{{display:flex;flex-direction:column;gap:calc(var(--S)*.024);padding-top:calc(var(--S)*.075)}}
 .pg-text h1{{font-family:var(--display);font-weight:300;font-size:calc(var(--S)*.085);line-height:1.02;margin:0}}
 .pg-text h2{{font-family:var(--display);font-weight:300;font-size:calc(var(--S)*.1);line-height:1;margin:0}}
-.sub{{margin:0;font-family:var(--display);font-weight:300;font-size:calc(var(--S)*.028);line-height:1.55;color:var(--ink2)}}
-.tension{{margin:0;font-family:var(--display);font-size:calc(var(--S)*.034);line-height:1.35}}
+.sub{{margin:0;font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.034);line-height:1.55;color:var(--ink2)}}
+.tension{{margin:0;font-family:var(--display);font-size:calc(var(--S)*.042);line-height:1.35}}
 .tension .lbl{{display:block;font-family:var(--body);font-size:calc(var(--S)*.015);letter-spacing:.12em;color:var(--ink2);margin-bottom:4px}}
 .tension mark{{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 26%,transparent) 58%);color:inherit;padding:0 .1em}}
-.insight{{margin:0;font-size:calc(var(--S)*.021);line-height:1.75;color:var(--ink2)}}
+.insight{{margin:0;font-size:calc(var(--S)*.026);line-height:1.75;color:var(--ink2)}}
 .insight b{{color:var(--ink);font-weight:600}}
 .keys{{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
 .keys i{{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-start:6px;vertical-align:middle}}
@@ -258,14 +258,14 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
 .k2{{background:var(--ink2)}}.k3{{border:1.5px solid #B9B4AA}}
 .legend{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:calc(var(--S)*.019);color:var(--ink)}}
 .legend li{{display:flex;align-items:center;gap:8px}}
-.src{{margin:0;font-size:calc(var(--S)*.015);color:var(--ink2);line-height:1.6;padding-top:calc(var(--S)*.02);border-top:1px solid var(--line)}}
-.haiku{{margin:0;font-family:var(--display);font-weight:300;font-size:calc(var(--S)*.034);line-height:1.55;padding-top:calc(var(--S)*.022);border-top:1px solid var(--line)}}
+.src{{margin:0;font-size:calc(var(--S)*.019);color:var(--ink2);line-height:1.6;padding-top:calc(var(--S)*.02);border-top:1px solid var(--line)}}
+.haiku{{margin:0;font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.042);line-height:1.55;padding-top:calc(var(--S)*.022);border-top:1px solid var(--line)}}
 .toc{{list-style:none;margin:0;padding:calc(var(--S)*.02) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px calc(var(--S)*.03)}}
 .toc button{{font:inherit;width:100%;text-align:right;background:none;border:0;cursor:pointer;padding:calc(var(--S)*.005) 0;display:flex;gap:8px;align-items:center;font-family:var(--display);font-size:calc(var(--S)*.023);color:var(--ink)}}
 .toc button:hover{{text-decoration:underline;text-decoration-color:#F2E3A0;text-decoration-thickness:3px}}
 .toc b{{font-family:var(--body);font-weight:400;font-size:.62em;color:var(--ink2);font-variant-numeric:tabular-nums}}
 /* בקרה ופרטיטורה זעירה */
-.ctrl{{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:18px;direction:rtl;font-size:14px;color:var(--ink2);width:min(100%,calc(var(--S)*2))}}
+.ctrl{{display:grid;grid-template-columns:auto auto minmax(160px,240px) auto auto;justify-content:center;align-items:center;gap:14px;direction:rtl;font-size:14px;color:var(--ink2);position:fixed;bottom:0;left:0;right:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08)}}
 .ctrl button.sub2{{font:inherit;min-height:34px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--ink2);cursor:pointer}}
 .ctrl button.sub2:hover{{background:var(--paper);color:var(--ink)}}
 .ctrl button.sub2:disabled{{opacity:.35;cursor:default}}
@@ -287,7 +287,7 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
 .lg-in h3{{margin:0;font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.026);border-bottom:1px solid var(--line);padding-bottom:4px}}
 .lg-in h3 small{{font-family:var(--body);font-size:.55em;color:var(--ink2);font-weight:400}}
 .serlist{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--S)*.008) calc(var(--S)*.03)}}
-.serlist li{{display:flex;gap:8px;align-items:flex-start;font-size:calc(var(--S)*.016);line-height:1.35}}
+.serlist li{{display:flex;gap:8px;align-items:flex-start;font-size:calc(var(--S)*.02);line-height:1.35}}
 .serlist li div{{display:flex;flex-direction:column}}
 .serlist b{{font-weight:600}}.serlist span{{color:var(--ink2)}}
 .navkeys{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:calc(var(--S)*.016);color:var(--ink2)}}
@@ -318,17 +318,17 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
   .side.L::after,.side.R::after{{display:none}}
   .book.closed::before{{inset:-5px}}
   .book.closed{{transform:none}}
-  .book.closed .side.L{{display:none}}
-  .book.closed .side.R{{display:block}}
+  .book.closed .side.R{{display:none}}
+  .book.closed .side.L{{display:block}}
   .contact .grid{{grid-template-rows:none;grid-auto-rows:auto}}
   .cell .ph{{flex:none;aspect-ratio:1/1}}
   .cell small{{font-size:11.5px;padding-top:6px}}
   .contact{{padding:22px 20px 26px}}
   .contact .grid{{gap:16px 12px}}
   .pg-text{{position:relative;inset:auto;min-height:var(--S);padding:22px 20px 44px;gap:0}}
-  .rh{{font-size:12px}}.tension .lbl{{font-size:11px}}.folio{{font-size:12px;bottom:14px}}
+  .rh{{font-size:14px}}.tension .lbl{{font-size:12px}}.folio{{font-size:12px;bottom:14px}}
   .pg-text h1{{font-size:38px}}.pg-text h2{{font-size:40px}}
-  .sub{{font-size:16px}}.tension{{font-size:19px}}.insight{{font-size:14.5px}}.haiku{{font-size:19px;margin-top:20px}}
+  .sub{{font-size:18px}}.tension{{font-size:23px}}.insight{{font-size:17px}}.haiku{{font-size:23px;margin-top:20px}}
   .toc button{{font-size:16px}}.all{{font-size:14px}}.legend{{font-size:13px}}.src{{font-size:11px;margin-top:14px}}
   .mid{{padding-block:22px}}
   .hit{{display:none}}
@@ -337,7 +337,7 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
   .score-pg .score-wrap{{max-height:100%;overflow:auto}}
   .mapov .score{{min-width:1100px}}
   .mapov .score-wrap{{overflow:auto;max-height:100%}}
-  .ctrl{{gap:6px;grid-template-columns:auto auto minmax(0,1fr) auto auto;position:fixed;bottom:0;left:0;right:0;width:auto;z-index:40;background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}}
+  .ctrl{{gap:6px;grid-template-columns:auto auto minmax(96px,1fr) auto auto;position:fixed;bottom:0;left:0;right:0;width:auto;z-index:40;background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}}
   .stage{{padding-bottom:96px}}.ctrl button.nav{{min-width:64px}}.ctrl button.sub2{{padding:0 6px;font-size:13px}}
   .legov .sheet{{grid-template-columns:1fr;--S:calc(100vw - 32px)}}
   .legend-pg{{position:relative}}
@@ -454,17 +454,17 @@ var SD={SDATA};
   function flip(k,fwd){{
     var leaf=document.createElement('div');
     leaf.className='leaf '+(fwd?'fwd':'back');
-    // ספר עברי. קדימה: העמוד הימני (טקסט) נהפך אל השמאל, וגבו הוא הוויזואל של העמוד הבא.
-    // אחורה: העמוד השמאלי (ויזואל) נהפך אל הימין, וגבו הוא הטקסט של העמוד הקודם.
+    // ספר עברי: הדפדוף הולך משמאל לימין. קדימה: העמוד השמאלי (ויזואל) נהפך אל הימין, וגבו הוא הטקסט של העמוד הבא.
+    // אחורה: העמוד הימני (טקסט) נהפך אל השמאל, וגבו הוא הוויזואל של העמוד הקודם.
     if(fwd){{
-      leaf.innerHTML='<div class="face f">'+part(i,'R')+'</div><div class="face b">'+part(k,'L')+'</div>';
-      R.innerHTML=part(k,'R');
-    }} else {{
       leaf.innerHTML='<div class="face f">'+part(i,'L')+'</div><div class="face b">'+part(k,'R')+'</div>';
       L.innerHTML=part(k,'L');
+    }} else {{
+      leaf.innerHTML='<div class="face f">'+part(i,'R')+'</div><div class="face b">'+part(k,'L')+'</div>';
+      R.innerHTML=part(k,'R');
     }}
     book.appendChild(leaf); hyd(leaf); hyd(L); hyd(R);
-    requestAnimationFrame(function(){{requestAnimationFrame(function(){{leaf.style.transform='rotateY('+(fwd?-180:180)+'deg)';}});}});
+    requestAnimationFrame(function(){{requestAnimationFrame(function(){{leaf.style.transform='rotateY('+(fwd?180:-180)+'deg)';}});}});
     setTimeout(function(){{show(k);leaf.remove();done();}},940);
   }}
   var ov=document.getElementById('mapov');
