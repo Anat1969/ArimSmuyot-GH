@@ -1,6 +1,6 @@
 <title>ספר הערים הסמויות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Gveret+Levin&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;600&display=swap">
 <style>
 /* פריסה: ספר פתוח במרכז המסך. עמוד ימין טקסט עם שורת ראש ומספר עמוד, עמוד שמאל תמונה מלאה בגודל S. השדרה במרכז. מתחת לספר: שורת בקרה עם פרטיטורה זעירה. עולם בהיר אחד, וכריכה כהה */
 :root{color-scheme:light;--desk:#E7E5E0;--paper:#FBFAF7;--ink:#2E2E2B;--ink2:#7A776F;--line:#E4E1DA;--board:#1F2733;--gold:#C9B37E;
@@ -37,6 +37,9 @@ body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);di
 .book.textout .pg-text,.book.textout .pg-cover .ct,.book.textout .pg-cover .open,.book.textout .pg-cover .ring,.book.textout .lg-in,.book.textout .contact .grid,.book.textout .names .all,.book.textout .score-wrap{opacity:0}
 .book.textin .pg-text,.book.textin .pg-cover .ct,.book.textin .pg-cover .open,.book.textin .pg-cover .ring,.book.textin .lg-in,.book.textin .contact .grid,.book.textin .names .all,.book.textin .score-wrap{animation:tin .4s ease}
 @keyframes tin{from{opacity:0}to{opacity:1}}
+.haiku .tl{display:block;min-height:1.5em}
+.haiku .tl.on::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-inline-start:3px;vertical-align:-.12em;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .endpaper{background:#EEE8DC;box-shadow:inset 0 0 0 calc(var(--S)*.03) #E3DBCB}
 /* כריכה */
 .pg-cover{position:absolute;inset:0;direction:rtl;background:radial-gradient(120% 90% at 30% 20%,#2C3746,var(--board) 60%,#151B24);color:var(--gold);display:grid;place-items:center;cursor:pointer}
@@ -91,7 +94,7 @@ body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);di
 .legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:calc(var(--S)*.019);color:var(--ink)}
 .legend li{display:flex;align-items:center;gap:8px}
 .src{margin:0;font-size:calc(var(--S)*.019);color:var(--ink2);line-height:1.6;padding-top:calc(var(--S)*.02);border-top:1px solid var(--line)}
-.haiku{margin:0;font-family:var(--display);font-weight:400;font-size:calc(var(--S)*.042);line-height:1.55;padding-top:calc(var(--S)*.022);border-top:1px solid var(--line)}
+.haiku{margin:0;font-family:'Gveret Levin',var(--display),cursive;font-weight:400;font-size:calc(var(--S)*.05);line-height:1.5;line-height:1.55;padding-top:calc(var(--S)*.022);border-top:1px solid var(--line)}
 .toc{list-style:none;margin:0;padding:calc(var(--S)*.02) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px calc(var(--S)*.03)}
 .toc button{font:inherit;width:100%;text-align:right;background:none;border:0;cursor:pointer;padding:calc(var(--S)*.005) 0;display:flex;gap:8px;align-items:center;font-family:var(--display);font-size:calc(var(--S)*.023);color:var(--ink)}
 .toc button:hover{text-decoration:underline;text-decoration-color:#F2E3A0;text-decoration-thickness:3px}
@@ -160,7 +163,7 @@ kbd{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px;
   .pg-text{position:relative;inset:auto;min-height:var(--S);padding:22px 20px 44px;gap:0}
   .rh{font-size:14px}.tension .lbl{font-size:12px}.folio{font-size:12px;bottom:14px}
   .pg-text h1{font-size:38px}.pg-text h2{font-size:40px}
-  .sub{font-size:18px}.tension{font-size:23px}.insight{font-size:17px}.haiku{font-size:23px;margin-top:20px}
+  .sub{font-size:18px}.tension{font-size:23px}.insight{font-size:17px}.haiku{font-size:28px;margin-top:20px}
   .toc button{font-size:16px}.all{font-size:14px}.legend{font-size:13px}.src{font-size:11px;margin-top:14px}
   .mid{padding-block:22px}
   .hit{display:none}
@@ -426,10 +429,28 @@ var SD={"cities": [{"p": 1, "c": 1, "h": "דיומירה", "s": 0, "n": 1, "f": 
   }
   function show(k){
     L.innerHTML=part(k,'L'); R.innerHTML=part(k,'R'); i=k; book.classList.toggle('closed',k===0);
-    book.classList.remove('textout'); book.classList.add('textin'); setTimeout(function(){book.classList.remove('textin');},400);
     var sc=L.querySelector('svg.score'); if(sc) score(sc,false);
     var f=n>1?k/(n-1):0; book.style.setProperty('--tr',(2+f*10)+'px'); book.style.setProperty('--tl',(2+(1-f)*10)+'px');
-    ui(); mini();
+    ui(); mini(); typeHaiku();
+  }
+  var typeTok=0;
+  function clusters(t){return t.match(/\P{M}\p{M}*/gu)||[];}
+  function typeHaiku(){
+    var el=R.querySelector('.haiku'); if(!el) return;
+    var my=++typeTok;
+    var lines=el.innerHTML.split('<br>').map(function(x){return clusters(x.replace(/<[^>]+>/g,''));});
+    var rows=lines.map(function(){var d=document.createElement('span');d.className='tl';return d;});
+    el.innerHTML=''; rows.forEach(function(d){el.appendChild(d);});
+    if(reduce){rows.forEach(function(d,j){d.textContent=lines[j].join('');});return;}
+    var li=0, ci=0;
+    (function step(){
+      if(my!==typeTok) return;
+      if(li>=lines.length){return;}
+      if(ci>=lines[li].length){rows[li].classList.remove('on'); li++; ci=0; if(li<lines.length) rows[li].classList.add('on'); setTimeout(step, 260); return;}
+      if(ci===0) rows[li].classList.add('on');
+      rows[li].textContent+=lines[li][ci]; ci++;
+      setTimeout(step, 55);
+    })();
   }
   function ui(){
     document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===n-1; document.getElementById('toCover').disabled=i===0;
@@ -447,12 +468,7 @@ var SD={"cities": [{"p": 1, "c": 1, "h": "דיומירה", "s": 0, "n": 1, "f": 
     // ספר עברי: קדימה, הישן יוצא ימינה והחדש נכנס משמאל
     if(narrow()){busy=true;book.style.setProperty('--dx',k>i?'24px':'-24px');book.classList.remove('turn');void book.offsetWidth;book.classList.add('turn');setTimeout(function(){show(k);},200);setTimeout(done,460);return;}
     busy=true; var fwd=k>i;
-    // קודם הטקסט יורד, ורק אחר כך הדף נהפך. כך אין טקסט על דף שזז
-    book.classList.add('textout');
-    setTimeout(function(){
-      // פתיחת הכריכה: קודם הספר נע למרכז, ורק אז הכריכה מתהפכת
-      flip(k,fwd);
-    },100);
+    flip(k,fwd);
   }
   function base(){return pending!==null?pending:(busy?flying:i);}
   function done(){busy=false;if(pending!==null){var t=pending;pending=null;if(t!==i)go(t);}}
