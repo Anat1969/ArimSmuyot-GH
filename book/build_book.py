@@ -161,7 +161,7 @@ _skip.append((f'''<div class="pg-text" style="--c:#2E2E2B">
   <div class="folio">{2*(FIRST_CITY+N)-1}</div>
 </div>''', f'<div class="pg-img names"><div class="all">{allnames}</div></div>', 'סוף'))
 LEG_R, LEG_L = _skip[2][0], _skip[2][1]
-allsk = None
+TOC_R, END_R = _skip[0][0], _skip[3][0]
 tpl = ''.join(f'<template data-name="{e(nm)}"><div class="R">{r}</div><div class="L">{l}</div></template>' for r, l, nm in spreads)
 # נתונים לפרטיטורה
 thumbs = {p['n']: thumb(p['img']) for p in PAGES}
@@ -271,7 +271,7 @@ body{{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);d
 .toc button:hover{{text-decoration:underline;text-decoration-color:#F2E3A0;text-decoration-thickness:3px}}
 .toc b{{font-family:var(--body);font-weight:400;font-size:.62em;color:var(--ink2);font-variant-numeric:tabular-nums}}
 /* בקרה ופרטיטורה זעירה */
-.ctrl{{display:grid;grid-template-columns:auto auto minmax(160px,240px) auto auto;justify-content:center;align-items:center;gap:14px;direction:rtl;font-size:14px;color:var(--ink2);position:fixed;bottom:0;left:0;right:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08)}}
+.ctrl{{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;direction:rtl;font-size:14px;color:var(--ink2);position:fixed;bottom:0;left:0;right:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08)}}
 .ctrl button.sub2{{font:inherit;min-height:34px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--ink2);cursor:pointer}}
 .ctrl button.sub2:hover{{background:var(--paper);color:var(--ink)}}
 .ctrl button.sub2:disabled{{opacity:.35;cursor:default}}
@@ -327,6 +327,11 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
 .sheetpage .rh,.sheetpage .src{{font-size:15px}}
 .sheetpage .pg-text h2{{font-size:64px}}
 .sheetpage .keys{{font-size:17px}}
+.mosaic-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}}
+.mosaic-grid .cell{{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:right}}
+.mosaic-grid .cell .ph{{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--line)}}
+.mosaic-grid .cell .ph img{{width:100%;height:100%;object-fit:cover;display:block}}
+.mosaic-grid .cell small{{display:block;font-size:14px;padding-top:4px}}
 .names-grid{{display:flex;flex-wrap:wrap;gap:12px 22px;font-family:var(--display);font-size:24px;padding:12px 0}}
 .names-grid button{{font:inherit;background:none;border:0;cursor:pointer;color:var(--ink);padding:4px 0}}
 .names-grid span{{color:var(--ink2)}}
@@ -361,7 +366,7 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
   .score-pg .score-wrap{{max-height:100%;overflow:auto}}
   .mapov .score{{min-width:1100px}}
   .mapov .score-wrap{{overflow:auto;max-height:100%}}
-  .ctrl{{gap:6px;grid-template-columns:auto auto minmax(96px,1fr) auto auto;position:fixed;bottom:0;left:0;right:0;width:auto;z-index:40;background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}}
+  .ctrl{{gap:4px;position:fixed;bottom:0;left:0;right:0;width:auto;z-index:40;background:color-mix(in srgb,var(--desk) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 -1px 0 rgba(0,0,0,.08);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}}
   .stage{{padding-bottom:96px}}.ctrl button.nav{{min-width:64px}}.ctrl button.sub2{{padding:0 6px;font-size:13px}}
   .legov .sheet{{grid-template-columns:1fr;--S:calc(100vw - 32px)}}
   .legend-pg{{position:relative}}
@@ -383,24 +388,47 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
   <nav class="ctrl" aria-label="דפדוף">
     <button class="nav" id="prev">הקודם</button>
     <button class="sub2" id="toCover">לכריכה</button>
+    <button class="sub2" data-open="toc">השער</button>
+    <button class="sub2" data-open="map">המפה</button>
+    <button class="sub2" id="legBtn">המקרא</button>
+    <button class="sub2" data-open="series">הסדרות</button>
+    <button class="sub2" data-open="names">הערים</button>
+    <button class="sub2" data-open="end">סוף הכרך</button>
     <button class="mini" id="mini" title="פתיחת מפת הספר"><svg id="miniSvg" viewBox="0 0 560 16" preserveAspectRatio="none" aria-hidden="true"></svg><span class="pos" id="pos"></span></button>
-    <button class="sub2" id="legBtn">מקרא</button>
     <button class="nav" id="next">הבא</button>
   </nav>
 </div>
 <div class="mapov" id="mapov" hidden>
-  <header><h2>המפה, המקרא והערים</h2><button class="close" id="closeMap">סגירה</button></header>
-  <nav class="tabs" aria-label="עמודי המפה">
-    <button data-tab-btn="map" class="on">המפה</button><button data-tab-btn="key">המקרא</button><button data-tab-btn="series">הסדרות</button><button data-tab-btn="names">כל הערים</button>
+  <header><h2 id="ovTitle">המפה</h2><button class="close" id="closeMap">סגירה</button></header>
+  <nav class="tabs" aria-label="עמודי הספר והמפה">
+    <button data-tab-btn="toc">השער</button><button data-tab-btn="map">המפה</button><button data-tab-btn="key">המקרא</button><button data-tab-btn="series">הסדרות</button><button data-tab-btn="names">הערים</button><button data-tab-btn="end">סוף הכרך</button>
   </nav>
+  <section class="tabpage" data-tab="toc" hidden>
+    <p class="ovtext">השער: כל הערים בתמונה אחת. לחיצה על תמונה פותחת את העיר בספר. הערים שכבר בספר מסומנות, והשאר עוד מחכות לתמונה.</p>
+    <div class="sheetpage">{TOC_R}</div>
+    <div class="mosaic-grid">{mosaic}</div>
+  </section>
   <section class="tabpage" data-tab="map">
-    <p class="ovtext">55 ערים ב-11 סדרות, חמש בכל סדרה, מחולקות ל-9 פרקים. הציר האופקי הוא סדר הקריאה, מימין לשמאל, והקווים האנכיים מפרידים בין הפרקים. לחיצה על עיר פותחת אותה.</p>
+    <p class="ovtext">המפה: 55 ערים ב-11 סדרות, חמש בכל סדרה, מחולקות ל-9 פרקים. הציר האופקי הוא סדר הקריאה, מימין לשמאל, והקווים האנכיים מפרידים בין הפרקים. לחיצה על עיר פותחת אותה.</p>
     <div class="score-wrap"><svg class="score" id="bigScore" data-big="1"></svg></div>
     <p id="mapNote"></p>
   </section>
-  <section class="tabpage" data-tab="key" hidden><div class="sheetpage">{LEG_R}</div></section>
-  <section class="tabpage" data-tab="series" hidden><div class="sheetpage">{LEG_L}</div></section>
-  <section class="tabpage" data-tab="names" hidden><div class="names-grid">{allnames}</div></section>
+  <section class="tabpage" data-tab="key" hidden>
+    <p class="ovtext">המקרא: איך לקרוא כל עמוד בספר, מה כל רכיב אומר, ואיך מנווטים.</p>
+    <div class="sheetpage">{LEG_R}</div>
+  </section>
+  <section class="tabpage" data-tab="series" hidden>
+    <p class="ovtext">הסדרות: 11 סדרות, וכל אחת מהן מתחקה אחרי יחס אחר בין העיר לבין מה שהיא מסמלת.</p>
+    <div class="sheetpage">{LEG_L}</div>
+  </section>
+  <section class="tabpage" data-tab="names" hidden>
+    <p class="ovtext">הערים: כל 55 הערים לפי סדר הקריאה. לחיצה על שם פותחת את העיר. המודגשות כבר בספר.</p>
+    <div class="names-grid">{allnames}</div>
+  </section>
+  <section class="tabpage" data-tab="end" hidden>
+    <p class="ovtext">סוף הכרך הראשון: הערים שכבר בספר, ומה שנשאר לכתוב.</p>
+    <div class="sheetpage">{END_R}</div>
+  </section>
 </div>
 {tpl}
 <script>
@@ -511,9 +539,11 @@ var SD={SDATA};
   function openMap(tab){{showTab(typeof tab==='string'?tab:'map');score(document.getElementById('bigScore'),true);var inB=SD.cities.filter(function(q){{return q.sp>=0;}}).length,inF=SD.cities.filter(function(q){{return q.f;}}).length;
     document.getElementById('mapNote').textContent=inB+' ערים כבר בספר, '+(inF-inB)+' בקובץ ועוד בלי תמונה, ו-'+(55-inF)+' לא בקובץ.';ov.hidden=false;document.getElementById('closeMap').focus();}}
   function closeMap(){{ov.hidden=true;}}
-  function showTab(name){{ov.querySelectorAll('[data-tab-btn]').forEach(function(x){{x.classList.toggle('on',x.dataset.tabBtn===name);}});ov.querySelectorAll('[data-tab]').forEach(function(x){{x.hidden=x.dataset.tab!==name;}});}}
+  var TT={{toc:'השער',map:'המפה',key:'המקרא',series:'הסדרות',names:'הערים',end:'סוף הכרך'}};
+  function showTab(name){{document.getElementById('ovTitle').textContent=TT[name]||'';ov.querySelectorAll('[data-tab-btn]').forEach(function(x){{x.classList.toggle('on',x.dataset.tabBtn===name);}});ov.querySelectorAll('[data-tab]').forEach(function(x){{x.hidden=x.dataset.tab!==name;}});}}
   function openLeg(){{openMap('key');}}
   document.getElementById('legBtn').onclick=openLeg;
+  document.querySelectorAll('[data-open]').forEach(function(x){{x.onclick=function(){{openMap(x.dataset.open);}};}});
   ov.addEventListener('click',function(ev){{var x=ev.target.closest('[data-tab-btn]');if(x){{showTab(x.dataset.tabBtn);}}}});
   document.getElementById('toCover').onclick=function(){{go(0);}};
   document.getElementById('mini').onclick=openMap;
