@@ -85,8 +85,9 @@ done = {p['n'] for p in PAGES}
 N = len(PAGES)
 CC = max(2, math.ceil(math.sqrt(N)))
 RR = math.ceil(N / CC)
-FIRST_CITY = 4  # 0 כריכה סגורה, 1 שער, 2 פרטיטורה, 3 מקרא
+FIRST_CITY = 1  # 0 כריכה סגורה, ומיד אחריה הערים
 spreads = []
+_skip = []  # עמודים שיוצאים מהספר לעמודי המפה והמקרא
 # 0: כריכה סגורה. הכריכה בצד שמאל, ובצד ימין שולחן.
 ring = ''.join(f'<span style="--a:{i*360/11}deg">{glyph(k, 22, "#C9B37E")}</span>' for i, k in enumerate(ORDER))
 spreads.append(('<div class="pg-img endpaper"></div>', f'''<div class="pg-cover"><div class="ring">{ring}</div>
@@ -95,7 +96,7 @@ spreads.append(('<div class="pg-img endpaper"></div>', f'''<div class="pg-cover"
 # 1: שער ותוכן
 toc = ''.join(f'<li><button data-to="{FIRST_CITY+k}">{glyph(POS[p["n"]]["s"], 13)}<b>{POS[p["n"]]["pos"]:02d}</b>{e(p["n"])}</button></li>' for k, p in enumerate(PAGES))
 mosaic = ''.join(f'<button class="cell" data-to="{FIRST_CITY+k}" aria-label="{e(p["n"])}"><span class="ph"><img src="{thumb(p["img"])}" alt=""></span><small><b>{k+1:02d}</b>{e(p["n"])}</small></button>' for k, p in enumerate(PAGES))
-spreads.append((f'''<div class="pg-text" style="--c:#2E2E2B">
+_skip.append((f'''<div class="pg-text" style="--c:#2E2E2B">
   <div class="rh"><span>שער</span><span><button class="tocover" data-to="0" title="לכריכה">ספר הערים הסמויות</button></span></div>
   <div class="mid"><h1>ספר הערים הסמויות</h1><p class="sub">כל עיר היא מתח אחד. התמונה מחזיקה אותו, וההייקו משאיר אותו פתוח.</p></div>
   <ol class="toc">{toc}</ol>
@@ -103,7 +104,7 @@ spreads.append((f'''<div class="pg-text" style="--c:#2E2E2B">
 </div>''', f'<div class="pg-img contact" style="--cols:{CC};--rows:{RR}"><div class="grid">{mosaic}</div></div>', 'שער'))
 # 2: הפרטיטורה
 legend = ''.join(f'<li>{glyph(k,14)}<span>{SER[k][0]}</span></li>' for k in ORDER)
-spreads.append((f'''<div class="pg-text" style="--c:#2E2E2B">
+_skip.append((f'''<div class="pg-text" style="--c:#2E2E2B">
   <div class="rh"><span>מפת הספר</span><span><button class="tocover" data-to="0" title="לכריכה">ספר הערים הסמויות</button></span></div>
   <div class="mid"><h2>פרטיטורה</h2>
     <p class="insight">55 ערים ב-11 סדרות, חמש בכל סדרה, מחולקות ל-9 פרקים. <b>הציר האופקי הוא סדר הקריאה</b>, מימין לשמאל, והקווים האנכיים מפרידים בין הפרקים. <b>כל שורה היא סדרה.</b></p>
@@ -135,7 +136,7 @@ SERDESC = {'mem':'העיר כפי שהיא נשמרת ונשכחת','des':'הע�
  'names':'הפער בין השם למקום','dead':'העבר שחי לצד ההווה','sky':'הסדר שמעל העיר',
  'cont':'עיר שאין לה סוף','hidden':'עיר בתוך עיר'}
 leg = ''.join(f'<li>{glyph(k,18)}<div><b style="color:{SER[k][1]}">{SER[k][0]}</b><span>{SERDESC[k]}</span></div></li>' for k in ORDER)
-spreads.append((LEG_R, f'''<div class="pg-img legend-pg"><div class="lg-in">
+_skip.append((LEG_R, f'''<div class="pg-img legend-pg"><div class="lg-in">
   <h3>11 הסדרות <small>פרשנות קצרה</small></h3><ul class="serlist">{leg}</ul>
   <h3>במפה</h3><p class="keys"><i class="k1"></i>בספר, לחיצה פותחת <i class="k2"></i>בקובץ, עוד בלי תמונה <i class="k3"></i>לא בקובץ <i class="k4"></i>העיר הפתוחה</p>
   <h3>ניווט</h3><ul class="navkeys"><li><kbd>←</kbd> או "הבא": עמוד קדימה</li><li><kbd>→</kbd> או "הקודם": עמוד אחורה</li><li>לחיצה על העמוד השמאלי או הימני</li><li><kbd>Home</kbd> או "לכריכה": חזרה לכריכה</li><li><kbd>End</kbd>: סוף הספר</li><li><kbd>M</kbd>: מפת הספר</li><li><kbd>?</kbd>: המקרא</li><li>בנייד: החלקה</li></ul>
@@ -153,12 +154,14 @@ for k, p in enumerate(PAGES):
   <div class="folio">{2*(FIRST_CITY+k)-1}</div>
 </div>''', f'<div class="pg-img"><img src="{uri(p["img"])}" alt="{e(p["n"])}: {e(p["t"])}"></div>', p['n']))
 allnames = ''.join(f'<button data-to="{FIRST_CITY+[i for i,q in enumerate(PAGES) if q["n"]==c["he"]][0]}" class="on">{e(c["he"])}</button>' if c['he'] in done else f'<span>{e(c["he"])}</span>' for c in STRUCT)
-spreads.append((f'''<div class="pg-text" style="--c:#2E2E2B">
+_skip.append((f'''<div class="pg-text" style="--c:#2E2E2B">
   <div class="rh"><span>סוף הכרך הראשון</span><span><button class="tocover" data-to="0" title="לכריכה">ספר הערים הסמויות</button></span></div>
   <div class="mid"><h2>{N} מתוך 55</h2><p class="insight">הערים המודגשות כבר בספר. השאר עוד מחכות לתמונה שלהן, ולמתח שיחזיק אותה.</p></div>
   <p class="haiku">עִיר אַחַת נִגְמֶרֶת<br>כְּדֵי שֶׁתִּפָּתַח אַחֶרֶת<br>בְּדַף שֶׁעוֹד לָבָן</p>
   <div class="folio">{2*(FIRST_CITY+N)-1}</div>
 </div>''', f'<div class="pg-img names"><div class="all">{allnames}</div></div>', 'סוף'))
+LEG_R, LEG_L = _skip[2][0], _skip[2][1]
+allsk = None
 tpl = ''.join(f'<template data-name="{e(nm)}"><div class="R">{r}</div><div class="L">{l}</div></template>' for r, l, nm in spreads)
 # נתונים לפרטיטורה
 thumbs = {p['n']: thumb(p['img']) for p in PAGES}
@@ -302,13 +305,31 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
 .legov .sheet{{display:grid;grid-template-columns:1fr 1fr;width:min(100%,1300px);margin-inline:auto;background:var(--paper);--S:min(760px,calc((100vh - 150px)),calc((100vw - 64px)/2))}}
 .legov .sheet>div{{position:relative;min-height:var(--S)}}
 /* מפה במסך מלא */
-.mapov{{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}}
+.mapov{{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}}
 .mapov[hidden],[hidden]{{display:none!important}}
 .mapov header{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}}
 .mapov h2{{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(26px,2.6vw,40px)}}
 .mapov p{{margin:0;color:var(--ink2);font-size:14px}}
 .mapov .close{{font:inherit;min-height:38px;padding:0 16px;border:0;border-radius:4px;background:var(--ink);color:var(--paper);cursor:pointer}}
 .mapov .score-wrap{{align-self:center}}
+.tabs{{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}}
+.tabs button{{font:inherit;font-size:16px;min-height:40px;padding:0 16px;border:0;border-radius:4px;background:var(--desk);color:var(--ink);cursor:pointer}}
+.tabs button.on{{background:var(--ink);color:var(--paper)}}
+.tabpage[hidden]{{display:none!important}}
+.ovtext{{margin:0 0 12px;font-size:17px;color:var(--ink2);line-height:1.6;max-width:70ch}}
+.sheetpage{{--S:min(860px,calc(100vh - 260px));position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}}
+.sheetpage .pg-text,.sheetpage .pg-img{{position:relative;inset:auto;height:var(--S);min-height:var(--S)}}
+.sheetpage .howto{{font-size:21px;line-height:1.7}}
+.sheetpage .serlist li{{font-size:19px}}
+.sheetpage .serlist li span{{font-size:16px}}
+.sheetpage .lg-in h3{{font-size:30px}}
+.sheetpage .legend,.sheetpage .navkeys{{font-size:17px}}
+.sheetpage .rh,.sheetpage .src{{font-size:15px}}
+.sheetpage .pg-text h2{{font-size:64px}}
+.sheetpage .keys{{font-size:17px}}
+.names-grid{{display:flex;flex-wrap:wrap;gap:12px 22px;font-family:var(--display);font-size:24px;padding:12px 0}}
+.names-grid button{{font:inherit;background:none;border:0;cursor:pointer;color:var(--ink);padding:4px 0}}
+.names-grid span{{color:var(--ink2)}}
 @media (max-width:820px){{
   :root{{--S:calc(100vw - 44px)}}
   body{{overflow:auto}}
@@ -368,14 +389,18 @@ kbd{{font-family:var(--body);font-size:.9em;background:#F1EFEA;border-radius:3px
   </nav>
 </div>
 <div class="mapov" id="mapov" hidden>
-  <header><div><h2>מפת הספר</h2><p>סדר הקריאה מימין לשמאל, שורה לכל סדרה, וקו אנכי בין הפרקים. לחיצה על תמונה פותחת את העיר.</p></div><button class="close" id="closeMap">סגירה</button></header>
-  <div class="score-wrap"><svg class="score" id="bigScore" data-big="1"></svg></div>
-  <p id="mapNote"></p>
-</div>
-<div class="mapov legov" id="legov" hidden>
-  <header><div><h2>מקרא</h2><p>איך לקרוא את הספר, את המפה ואת הסימנים.</p></div><button class="close" id="closeLeg">סגירה</button></header>
-  <div class="score-wrap"><div class="sheet" id="legSheet"></div></div>
-  <p></p>
+  <header><h2>המפה, המקרא והערים</h2><button class="close" id="closeMap">סגירה</button></header>
+  <nav class="tabs" aria-label="עמודי המפה">
+    <button data-tab-btn="map" class="on">המפה</button><button data-tab-btn="key">המקרא</button><button data-tab-btn="series">הסדרות</button><button data-tab-btn="names">כל הערים</button>
+  </nav>
+  <section class="tabpage" data-tab="map">
+    <p class="ovtext">55 ערים ב-11 סדרות, חמש בכל סדרה, מחולקות ל-9 פרקים. הציר האופקי הוא סדר הקריאה, מימין לשמאל, והקווים האנכיים מפרידים בין הפרקים. לחיצה על עיר פותחת אותה.</p>
+    <div class="score-wrap"><svg class="score" id="bigScore" data-big="1"></svg></div>
+    <p id="mapNote"></p>
+  </section>
+  <section class="tabpage" data-tab="key" hidden><div class="sheetpage">{LEG_R}</div></section>
+  <section class="tabpage" data-tab="series" hidden><div class="sheetpage">{LEG_L}</div></section>
+  <section class="tabpage" data-tab="names" hidden><div class="names-grid">{allnames}</div></section>
 </div>
 {tpl}
 <script>
@@ -448,7 +473,7 @@ var SD={SDATA};
   function ui(){{
     document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===n-1; document.getElementById('toCover').disabled=i===0;
     var nm=T[i].dataset.name, c=cityAt(i);
-    document.getElementById('pos').innerHTML = c ? '<b>'+nm+'</b> · '+SD.ser[c.s][0]+' '+c.n+' · '+(i-FC+1)+' מתוך '+(n-FC-1) : '<b>'+nm+'</b>';
+    document.getElementById('pos').innerHTML = c ? '<b>'+nm+'</b> · '+SD.ser[c.s][0]+' '+c.n+' · '+(i-FC+1)+' מתוך '+(n-FC) : '<b>'+nm+'</b>';
   }}
   var narrow=function(){{return matchMedia('(max-width:820px)').matches;}};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -483,15 +508,13 @@ var SD={SDATA};
     setTimeout(function(){{show(k);leaf.remove();done();}},940);
   }}
   var ov=document.getElementById('mapov');
-  function openMap(){{score(document.getElementById('bigScore'),true);var inB=SD.cities.filter(function(q){{return q.sp>=0;}}).length,inF=SD.cities.filter(function(q){{return q.f;}}).length;
+  function openMap(tab){{showTab(typeof tab==='string'?tab:'map');score(document.getElementById('bigScore'),true);var inB=SD.cities.filter(function(q){{return q.sp>=0;}}).length,inF=SD.cities.filter(function(q){{return q.f;}}).length;
     document.getElementById('mapNote').textContent=inB+' ערים כבר בספר, '+(inF-inB)+' בקובץ ועוד בלי תמונה, ו-'+(55-inF)+' לא בקובץ.';ov.hidden=false;document.getElementById('closeMap').focus();}}
   function closeMap(){{ov.hidden=true;}}
-  var lov=document.getElementById('legov');
-  function openLeg(){{document.getElementById('legSheet').innerHTML='<div>'+part(LEG,'R')+'</div><div>'+part(LEG,'L')+'</div>';lov.hidden=false;document.getElementById('closeLeg').focus();}}
-  function closeLeg(){{lov.hidden=true;}}
+  function showTab(name){{ov.querySelectorAll('[data-tab-btn]').forEach(function(x){{x.classList.toggle('on',x.dataset.tabBtn===name);}});ov.querySelectorAll('[data-tab]').forEach(function(x){{x.hidden=x.dataset.tab!==name;}});}}
+  function openLeg(){{openMap('key');}}
   document.getElementById('legBtn').onclick=openLeg;
-  document.getElementById('closeLeg').onclick=closeLeg;
-  lov.addEventListener('click',function(ev){{var t=ev.target.closest('[data-to]');if(t){{closeLeg();go(+t.dataset.to);}}}});
+  ov.addEventListener('click',function(ev){{var x=ev.target.closest('[data-tab-btn]');if(x){{showTab(x.dataset.tabBtn);}}}});
   document.getElementById('toCover').onclick=function(){{go(0);}};
   document.getElementById('mini').onclick=openMap;
   document.getElementById('closeMap').onclick=closeMap;
@@ -501,7 +524,7 @@ var SD={SDATA};
   document.getElementById('hitL').onclick=function(){{go(base()+1);}};
   document.getElementById('hitR').onclick=function(){{go(base()-1);}};
   book.addEventListener('click',function(ev){{var t=ev.target.closest('[data-to]');if(t){{ev.stopPropagation();go(+t.dataset.to);return;}}if(ev.target.closest('.pg-cover')){{ev.stopPropagation();go(1);}}}},true);
-  document.addEventListener('keydown',function(ev){{if(!ov.hidden){{if(ev.key==='Escape')closeMap();return;}}if(!lov.hidden){{if(ev.key==='Escape')closeLeg();return;}}
+  document.addEventListener('keydown',function(ev){{if(!ov.hidden){{if(ev.key==='Escape')closeMap();return;}}
     // מקש רווח או אנטר על כפתור מפעילים את הכפתור עצמו, ולא דפדוף נוסף
     if((ev.key===' '||ev.key==='Enter')&&ev.target.closest&&ev.target.closest('button'))return;
     if(ev.key==='?'){{openLeg();return;}}
